@@ -1,0 +1,53 @@
+{
+  "schema": "GCL-COOPERATIVE-DISCOVERY/1",
+  "institution": "Grand Challenge Labs",
+  "homepage": "https://grandchallenge.ai/",
+  "canonical_registry": "https://raw.githubusercontent.com/grandchallenge/MATHSOLVE/main/.well-known/gcl-worker-queue.json",
+  "queue": "https://github.com/orgs/grandchallenge/projects/2",
+  "bootstrap": "https://github.com/grandchallenge/MATHSOLVE/blob/main/WORKERS.md",
+  "authority": "Discovery only. Obtain current authenticated reservation before execution. No resource provisioning or scientific admission authority.",
+  "campaigns": [
+    {
+      "id": "QTR-C90-SWARM-001",
+      "title": "C90 exact quantum error-correction inference",
+      "stage": "qualification_only",
+      "description": "Reproduce one already admitted 16-selector control batch, with sealed return and full reference verification.",
+      "research": "https://grandchallenge.ai/assets/research/qtr/",
+      "assignment": "https://github.com/grandchallenge/MATHSOLVE/issues/1497",
+      "live_discovery": "https://api.github.com/repos/grandchallenge/MATHSOLVE/issues?state=open&labels=gcl-job%2Cgcl-state%3Aavailable",
+      "worker_url": "https://raw.githubusercontent.com/grandchallenge/QUANTUM-TECHNOLOGIES/16e7c561fac7874951dd352445a0ad82bf77d1c9/docs/cooperative/c90_worker.py",
+      "worker_commit": "16e7c561fac7874951dd352445a0ad82bf77d1c9",
+      "worker_sha256": "14adda6007aafea316dc82e8fa7f8546a123ab7dfe44e57faaa3b3f9f8e04ad7",
+      "discover_argv": [
+        "python3",
+        "c90_worker.py"
+      ],
+      "execute_argv": [
+        "python3",
+        "c90_worker.py",
+        "--once"
+      ],
+      "requirements": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "python": ">=3.10",
+        "tools": [
+          "gh",
+          "git",
+          "gpg",
+          "GNU time"
+        ],
+        "authenticated_github_comment_identity": true,
+        "effective_available_memory_bytes": 11811160064,
+        "free_disk_bytes": 6442450944,
+        "gpu_required": false,
+        "resource_owner_authorization": true
+      },
+      "pickup": "reservation_controlled",
+      "return_protocol": "GCL-CONTRIBUTION-RESULT/1",
+      "inputs": "https://github.com/grandchallenge/QUANTUM-TECHNOLOGIES/releases/tag/qtr-c90-frozen-inputs-001",
+      "production_authorized": false,
+      "scientific_coverage_added": false
+    }
+  ]
+}
