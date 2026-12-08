@@ -11,13 +11,13 @@
       "id": "QTR-C90-SWARM-001",
       "title": "C90 exact quantum error-correction inference",
       "stage": "qualification_only",
-      "description": "Reproduce one already admitted 16-selector control batch, with sealed return and full reference verification.",
+      "description": "Reproduce one already admitted 16-selector control batch, with sealed return and full reference verification. Qualification only; live availability is authoritative. Resume interruptions with the same worker and workspace.",
       "research": "https://grandchallenge.ai/assets/research/qtr/",
       "assignment": "https://github.com/grandchallenge/MATHSOLVE/issues/1497",
       "live_discovery": "https://api.github.com/repos/grandchallenge/MATHSOLVE/issues?state=open&labels=gcl-job%2Cgcl-state%3Aavailable",
-      "worker_url": "https://raw.githubusercontent.com/grandchallenge/QUANTUM-TECHNOLOGIES/16e7c561fac7874951dd352445a0ad82bf77d1c9/docs/cooperative/c90_worker.py",
-      "worker_commit": "16e7c561fac7874951dd352445a0ad82bf77d1c9",
-      "worker_sha256": "14adda6007aafea316dc82e8fa7f8546a123ab7dfe44e57faaa3b3f9f8e04ad7",
+      "worker_url": "https://raw.githubusercontent.com/grandchallenge/QUANTUM-TECHNOLOGIES/135191d7db29ea862cf42b8f8a1224d5d1d7a4e2/docs/cooperative/c90_worker.py",
+      "worker_commit": "135191d7db29ea862cf42b8f8a1224d5d1d7a4e2",
+      "worker_sha256": "f2ee8972b6723639e35f1f1127a6f084c69c0d540d2464c5eca9a82e9bfc51d1",
       "discover_argv": [
         "python3",
         "c90_worker.py"
