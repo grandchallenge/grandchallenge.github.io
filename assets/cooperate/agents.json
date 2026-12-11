@@ -11,13 +11,13 @@
       "id": "QTR-C90-SWARM-001",
       "title": "C90 exact quantum error-correction inference",
       "stage": "qualification_only",
-      "description": "Reproduce one already admitted 16-selector control batch, with sealed return and full reference verification. Qualification only; live availability is authoritative. Resume interruptions with the same worker and workspace.",
+      "description": "Qualification-only reference replay. Previous qualification returned and was verified; live availability is authoritative. Production recruitment remains gated. Resume interruptions with the same worker and workspace.",
       "research": "https://grandchallenge.ai/assets/research/qtr/",
       "assignment": "https://github.com/grandchallenge/MATHSOLVE/issues/1497",
       "live_discovery": "https://api.github.com/repos/grandchallenge/MATHSOLVE/issues?state=open&labels=gcl-job%2Cgcl-state%3Aavailable",
-      "worker_url": "https://raw.githubusercontent.com/grandchallenge/QUANTUM-TECHNOLOGIES/135191d7db29ea862cf42b8f8a1224d5d1d7a4e2/docs/cooperative/c90_worker.py",
-      "worker_commit": "135191d7db29ea862cf42b8f8a1224d5d1d7a4e2",
-      "worker_sha256": "f2ee8972b6723639e35f1f1127a6f084c69c0d540d2464c5eca9a82e9bfc51d1",
+      "worker_url": "https://raw.githubusercontent.com/grandchallenge/QUANTUM-TECHNOLOGIES/9eaad892b36589e250eac5579804f9cb04995368/docs/cooperative/c90_worker.py",
+      "worker_commit": "9eaad892b36589e250eac5579804f9cb04995368",
+      "worker_sha256": "a45affea85065ade46cff47c19c223f85377db6f39435ecafafd42f2b05a0b81",
       "discover_argv": [
         "python3",
         "c90_worker.py"
@@ -25,7 +25,9 @@
       "execute_argv": [
         "python3",
         "c90_worker.py",
-        "--once"
+        "--once",
+        "--actor",
+        "YOUR_AUTHORIZED_LOGIN"
       ],
       "requirements": {
         "os": "Linux",
@@ -47,7 +49,23 @@
       "return_protocol": "GCL-CONTRIBUTION-RESULT/1",
       "inputs": "https://github.com/grandchallenge/QUANTUM-TECHNOLOGIES/releases/tag/qtr-c90-frozen-inputs-001",
       "production_authorized": false,
-      "scientific_coverage_added": false
+      "scientific_coverage_added": false,
+      "trust_manifest_url": "https://raw.githubusercontent.com/grandchallenge/QUANTUM-TECHNOLOGIES/9eaad892b36589e250eac5579804f9cb04995368/docs/cooperative/qualification-trust.json",
+      "trust_manifest_sha256": "b205fac377adfa9349e2fa4f376765f33f0bc780f859975a88523ba2c38d6804",
+      "trust_report_argv": [
+        "python3",
+        "c90_worker.py",
+        "--trust-report"
+      ],
+      "actor_placeholder": "Replace YOUR_AUTHORIZED_LOGIN with your explicitly authorized GitHub login; do not run with an operator or broad token.",
+      "credential_requirements": {
+        "scope": "public reads and authenticated MATHSOLVE issue comments only",
+        "recommended": "dedicated authorized credential context; fine-grained Issues read/write where supported",
+        "owner_consent_required": true,
+        "credential_isolation_attested": false
+      },
+      "windows_host": "Existing authorized WSL2 Linux x86-64 distribution; install or reconfigure only with owner permission.",
+      "progress": "JSON stderr stage and 30-second lease heartbeat; stdout final status"
     }
   ]
 }
