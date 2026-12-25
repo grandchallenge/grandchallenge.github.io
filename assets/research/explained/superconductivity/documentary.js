@@ -659,6 +659,50 @@
     draw();
   }
 
+  // ---------------------------------------------------------------------------
+  // 8. Ch 09: Live Research Snapshot Feed (research_snapshot.json)
+  // ---------------------------------------------------------------------------
+  function initLiveSnapshot() {
+    const body3 = by("snap-3dsc-body");
+    const body2 = by("snap-wp2-body");
+    const meta = by("snap-meta");
+    if (!body3 || !body2 || typeof root.fetch !== "function") return;
+    root
+      .fetch("/assets/research/explained/superconductivity/research_snapshot.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((snap) => {
+        if (!snap || !Array.isArray(snap.wp1_3dsc_heldout)) return;
+        if (meta) {
+          meta.innerHTML = `Live feed loaded (${snap.generated_at}) · <strong>${snap.dataset_provenance.total_records.toLocaleString()}</strong> real SuperCon × Materials Project entries · <strong>${snap.lean4_theorems_verified}</strong> verified Lean 4 theorems.`;
+        }
+        body3.innerHTML = snap.wp1_3dsc_heldout
+          .map(
+            (s) =>
+              `<tr><td>${s.split_name}</td><td>${s.n_total}</td><td>${s.n_true_positives}</td><td>${(100 * s.dd_cost_fraction).toFixed(1)}%</td><td>${s.dd_false_exclusions} (${(100 * s.dd_recall).toFixed(1)}%)</td><td>${s.unc50_false_exclusions}</td><td>${s.high_hull_metastable_outliers}</td></tr>`
+          )
+          .join("");
+        const rows = [];
+        (snap.wp2_multiband_geometry || []).forEach((m) => {
+          rows.push(
+            `<tr><td>${m.model_name}</td><td>W = ${m.bandwidth_mev.toFixed(1)} meV</td><td>D_conv = ${m.d_conv_mev.toFixed(2)} · D_geom = ${m.d_geom_mev.toFixed(2)} meV (${(100 * m.geometric_fraction).toFixed(1)}%)</td><td>Fubini–Study M_xx = ${m.integrated_metric_xx.toFixed(3)}</td></tr>`
+          );
+        });
+        if (snap.wp2_la3ni2o7_joint_intervention) {
+          const j = snap.wp2_la3ni2o7_joint_intervention;
+          rows.push(
+            `<tr><td>La₃Ni₂O₇ 2×2 (strain −2% × doping −0.15)</td><td>Q₀₀ = ${j.q00_mev.toFixed(1)} meV</td><td>Q_ab = ${j.qab_mev.toFixed(1)} vs additive ${j.additive_mev.toFixed(1)} meV</td><td>Nonadditivity I_ab = ${j.nonadditivity_iab_mev >= 0 ? "+" : ""}${j.nonadditivity_iab_mev.toFixed(2)} meV</td></tr>`
+          );
+        }
+        (snap.wp2_eliashberg_sensitivity || []).forEach((e) => {
+          rows.push(
+            `<tr><td>${e.name}</td><td>T* = ${e.t_star_k.toFixed(2)} K</td><td>dT*/dθ = ${e.implicit_dt_dtheta_k.toFixed(2)} K (λ ∈ [${e.enclosure_low.toFixed(5)}, ${e.enclosure_high.toFixed(5)}])</td><td>Implicit vs direct err = ${e.rel_agreement_err.toExponential(2)}</td></tr>`
+          );
+        });
+        body2.innerHTML = rows.join("");
+      })
+      .catch(() => {});
+  }
+
   initMeissnerHero();
   initVortexSandbox();
   initPhaseLattice();
@@ -666,4 +710,5 @@
   initMaterialsFilter();
   initCarnotInteractive();
   initScreeningFunnel();
+  initLiveSnapshot();
 })(typeof globalThis !== "undefined" ? globalThis : this);

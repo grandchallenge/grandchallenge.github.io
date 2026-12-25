@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-25T08:00:35Z",
+  "dataset_provenance": {
+    "name": "3DSC_MP (SuperCon x Materials Project)",
+    "citation": "Sommer et al., Nature Scientific Data 10, 816 (2023)",
+    "url": "https://github.com/aimat-lab/3DSC",
+    "total_records": 5773
+  },
+  "lean4_theorems_verified": 10,
+  "wp1_3dsc_heldout": [
+    {
+      "split_name": "Full 3DSC_MP corpus",
+      "n_total": 5773,
+      "n_true_positives": 701,
+      "exhaustive_cost": 577300.0,
+      "unc50_cost": 294373.0,
+      "unc50_false_exclusions": 350,
+      "dd_cost": 534073.0,
+      "dd_cost_fraction": 0.925122120214793,
+      "dd_excluded_hull": 490,
+      "dd_evaluated_hf": 5283,
+      "dd_false_exclusions": 0,
+      "dd_recall": 1.0,
+      "high_hull_metastable_outliers": 95
+    },
+    {
+      "split_name": "Held-out: Cuprate",
+      "n_total": 874,
+      "n_true_positives": 481,
+      "exhaustive_cost": 87400.0,
+      "unc50_cost": 44574.0,
+      "unc50_false_exclusions": 228,
+      "dd_cost": 86074.0,
+      "dd_cost_fraction": 0.9848283752860412,
+      "dd_excluded_hull": 22,
+      "dd_evaluated_hf": 852,
+      "dd_false_exclusions": 0,
+      "dd_recall": 1.0,
+      "high_hull_metastable_outliers": 16
+    },
+    {
+      "split_name": "Held-out: Ferrite (Iron-based)",
+      "n_total": 517,
+      "n_true_positives": 80,
+      "exhaustive_cost": 51700.0,
+      "unc50_cost": 26317.0,
+      "unc50_false_exclusions": 42,
+      "dd_cost": 33217.0,
+      "dd_cost_fraction": 0.642495164410058,
+      "dd_excluded_hull": 190,
+      "dd_evaluated_hf": 327,
+      "dd_false_exclusions": 0,
+      "dd_recall": 1.0,
+      "high_hull_metastable_outliers": 73
+    },
+    {
+      "split_name": "Held-out: Oxide",
+      "n_total": 320,
+      "n_true_positives": 23,
+      "exhaustive_cost": 32000.0,
+      "unc50_cost": 16320.0,
+      "unc50_false_exclusions": 7,
+      "dd_cost": 30220.0,
+      "dd_cost_fraction": 0.944375,
+      "dd_excluded_hull": 21,
+      "dd_evaluated_hf": 299,
+      "dd_false_exclusions": 0,
+      "dd_recall": 1.0,
+      "high_hull_metastable_outliers": 0
+    },
+    {
+      "split_name": "Held-out: Other (Alloys/Borides/etc.)",
+      "n_total": 3529,
+      "n_true_positives": 117,
+      "exhaustive_cost": 352900.0,
+      "unc50_cost": 179929.0,
+      "unc50_false_exclusions": 60,
+      "dd_cost": 335029.0,
+      "dd_cost_fraction": 0.9493595919523945,
+      "dd_excluded_hull": 214,
+      "dd_evaluated_hf": 3315,
+      "dd_false_exclusions": 0,
+      "dd_recall": 1.0,
+      "high_hull_metastable_outliers": 6
+    }
+  ],
+  "wp2_multiband_geometry": [
+    {
+      "model_name": "Lieb gapped flat band",
+      "band_index": 1,
+      "bandwidth_mev": 0.0,
+      "integrated_metric_xx": 0.585277643557356,
+      "integrated_metric_yy": 0.585277643557356,
+      "d_conv_mev": 0.0,
+      "d_geom_mev": 1.8629966010665922,
+      "d_total_mev": 1.8629966010665922,
+      "geometric_fraction": 1.0,
+      "bkt_scale_k": 8.489831275999512
+    },
+    {
+      "model_name": "MgB2 (sigma-like band)",
+      "band_index": 0,
+      "bandwidth_mev": 3080.0,
+      "integrated_metric_xx": 1.6646050756459498,
+      "integrated_metric_yy": 1.6646050756459494,
+      "d_conv_mev": 273.98254150018414,
+      "d_geom_mev": 3.7090217651887576,
+      "d_total_mev": 277.6915632653729,
+      "geometric_fraction": 0.013356623880014214,
+      "bkt_scale_k": 1265.4636715610893
+    },
+    {
+      "model_name": "La3Ni2O7 (ambient bilayer)",
+      "band_index": 0,
+      "bandwidth_mev": 1830.0,
+      "integrated_metric_xx": 1.873172352403905,
+      "integrated_metric_yy": 1.873172352403905,
+      "d_conv_mev": 204.41078981674767,
+      "d_geom_mev": 7.154991339555726,
+      "d_total_mev": 211.5657811563034,
+      "geometric_fraction": 0.0338192277619303,
+      "bkt_scale_k": 964.1229537207564
+    }
+  ],
+  "wp2_la3ni2o7_joint_intervention": {
+    "q00_mev": 211.5657811563034,
+    "qa0_mev": 268.6965962645462,
+    "q0b_mev": 220.64414915566098,
+    "qab_mev": 273.6553567953608,
+    "additive_mev": 277.7749642639038,
+    "nonadditivity_iab_mev": -4.119607468543023
+  },
+  "wp2_eliashberg_sensitivity": [
+    {
+      "name": "MgB2 (effective isotropic reference)",
+      "t_star_k": 35.44816805400062,
+      "dlam_dt": -0.01039446528005478,
+      "dlam_dtheta": 0.7212042687326781,
+      "implicit_dt_dtheta_k": 69.38348912632831,
+      "direct_fd_dt_dtheta_k": 69.38349914421238,
+      "rel_agreement_err": 1.4438424393360838e-07,
+      "enclosure_low": 0.9999999976131301,
+      "enclosure_high": 0.9999999976989858,
+      "residual_norm": 4.292784041830473e-11
+    },
+    {
+      "name": "H3S @ 155 GPa (effective isotropic reference)",
+      "t_star_k": 217.34960453737537,
+      "dlam_dt": -0.0021645121993651337,
+      "dlam_dtheta": 0.44471389496336666,
+      "implicit_dt_dtheta_k": 205.45686695311966,
+      "direct_fd_dt_dtheta_k": 205.45692751052513,
+      "rel_agreement_err": 2.9474501643584153e-07,
+      "enclosure_low": 0.9999999998160944,
+      "enclosure_high": 0.9999999998851823,
+      "residual_norm": 3.4543951436510884e-11
+    }
+  ],
+  "diagnostic_metastable_outliers": [
+    {
+      "formula": "As2Co0.1Fe1.9Mg1Sr4Ti1O6",
+      "material_id": "mp-1218475",
+      "sc_class": "Ferrite",
+      "tc_k": 24.1,
+      "e_above_hull_mev": 596.5061699999969,
+      "band_gap_ev": 0.0
+    },
+    {
+      "formula": "As2Co0.2Fe1.8Mg1Sr4Ti1O6",
+      "material_id": "mp-1218475",
+      "sc_class": "Ferrite",
+      "tc_k": 24.0,
+      "e_above_hull_mev": 596.5061699999969,
+      "band_gap_ev": 0.0
+    },
+    {
+      "formula": "As2Fe2Mg0.8Sr4Ti1.2O6",
+      "material_id": "mp-1218475",
+      "sc_class": "Ferrite",
+      "tc_k": 26.0,
+      "e_above_hull_mev": 596.5061699999969,
+      "band_gap_ev": 0.0
+    },
+    {
+      "formula": "As2Fe2Mg0.9Sr4Ti1.1O6",
+      "material_id": "mp-1218475",
+      "sc_class": "Ferrite",
+      "tc_k": 23.5,
+      "e_above_hull_mev": 596.5061699999969,
+      "band_gap_ev": 0.0
+    },
+    {
+      "formula": "B2Mg0.6",
+      "material_id": "mp-1222002",
+      "sc_class": "Other",
+      "tc_k": 36.9,
+      "e_above_hull_mev": 473.5749737499999,
+      "band_gap_ev": 0.0
+    }
+  ]
+}
