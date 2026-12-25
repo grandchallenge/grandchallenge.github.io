@@ -29,6 +29,10 @@
  if(typeof module!=="undefined"&&module.exports)module.exports=M;
  if(!root.document)return;
  const d=root.document, by=id=>d.getElementById(id), val=id=>Number(by(id).value), put=(id,value)=>{by(id).textContent=value;}, f=(x,n=1)=>x.toFixed(n);
+ const prog=by("read-progress");
+ if(prog){const up=()=>{const h=d.documentElement.scrollHeight-root.innerHeight;prog.style.width=(h>0?Math.min(100,Math.max(0,(root.scrollY/h)*100)):0).toFixed(2)+"%";};root.addEventListener("scroll",up,{passive:true});up();}
+ const tbtn=by("theme-toggle");
+ if(tbtn){tbtn.addEventListener("click",()=>{const dark=d.documentElement.classList.toggle("dark");tbtn.textContent=dark?"Light paper":"Dark slate";tbtn.setAttribute("aria-pressed",String(dark));});}
  function attach(ids,reset,defaults,update){ids.forEach(id=>by(id).addEventListener("input",update));by(reset).addEventListener("click",()=>{ids.forEach((id,i)=>by(id).value=defaults[i]);update();});update();}
  function bar(id,x,w){const el=by(id);el.setAttribute("x",x);el.setAttribute("width",Math.max(0,w));}
  attach(["rho","temperature","scale"],"reset-vortex",[15,250,100],()=>{
