@@ -1,13 +1,13 @@
 {
-  "schema_version": "1.1.0",
-  "generated_at": "2026-12-25T08:30:50Z",
+  "schema_version": "1.2.0",
+  "generated_at": "2026-12-25T09:39:44Z",
   "dataset_provenance": {
     "name": "3DSC_MP (SuperCon x Materials Project)",
     "citation": "Sommer et al., Nature Scientific Data 10, 816 (2023)",
     "url": "https://github.com/aimat-lab/3DSC",
     "total_records": 5773
   },
-  "lean4_theorems_verified": 15,
+  "lean4_theorems_verified": 20,
   "wp1_3dsc_heldout": [
     {
       "split_name": "Full 3DSC_MP corpus",
@@ -265,6 +265,387 @@
       "e_above_hull_mev": 0.0,
       "stability_tier": "on_hull",
       "practicality_score": 0.99
+    }
+  ],
+  "phase5_quarantined_anomalies": [
+    [
+      "Cr1Cu1O2",
+      "mp-510625",
+      132.0,
+      1.657
+    ],
+    [
+      "Cr0.95Cu1Fe0.05O2",
+      "mp-510625",
+      117.5,
+      1.657
+    ],
+    [
+      "Cr0.9Cu1Fe0.1O2",
+      "mp-510625",
+      98.0,
+      1.657
+    ],
+    [
+      "Cl0.7Hf1N1",
+      "mp-541911",
+      24.0,
+      2.237
+    ]
+  ],
+  "phase5_clean_pareto": [
+    {
+      "formula": "Ba2Ca2Cu3Hg0.85Re0.15O8",
+      "material_id": "mp-22601",
+      "sc_class": "Cuprate",
+      "tc_k": 132.9,
+      "op_temp_k": 93.03,
+      "carnot_wq_at_op": 2.22,
+      "pauli_hc2_t": 244.5,
+      "e_above_hull_mev": 17.65,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.497
+    },
+    {
+      "formula": "Ba2Ca2Cu3Hg0.8Pb0.2O8",
+      "material_id": "mp-22601",
+      "sc_class": "Cuprate",
+      "tc_k": 132.0,
+      "op_temp_k": 92.4,
+      "carnot_wq_at_op": 2.25,
+      "pauli_hc2_t": 242.9,
+      "e_above_hull_mev": 17.65,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.5087
+    },
+    {
+      "formula": "Ba2Ca1Cu2Hg1O6.21",
+      "material_id": "mp-6879",
+      "sc_class": "Cuprate",
+      "tc_k": 127.0,
+      "op_temp_k": 88.9,
+      "carnot_wq_at_op": 2.37,
+      "pauli_hc2_t": 233.7,
+      "e_above_hull_mev": 17.59,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.5194
+    },
+    {
+      "formula": "Ba2Ca1Cu2Hg1O6.22",
+      "material_id": "mp-6879",
+      "sc_class": "Cuprate",
+      "tc_k": 127.0,
+      "op_temp_k": 88.9,
+      "carnot_wq_at_op": 2.37,
+      "pauli_hc2_t": 233.7,
+      "e_above_hull_mev": 17.59,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.5194
+    },
+    {
+      "formula": "Ba2Ca2Cu3Tl2O10",
+      "material_id": "mp-1228620",
+      "sc_class": "Cuprate",
+      "tc_k": 118.97,
+      "op_temp_k": 83.28,
+      "carnot_wq_at_op": 2.6,
+      "pauli_hc2_t": 218.9,
+      "e_above_hull_mev": 6.45,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.4834
+    },
+    {
+      "formula": "Bi1.7Ca2Cu3Pb0.3Sr2O10",
+      "material_id": "mp-1209015",
+      "sc_class": "Cuprate",
+      "tc_k": 107.25,
+      "op_temp_k": 75.07,
+      "carnot_wq_at_op": 3.0,
+      "pauli_hc2_t": 197.3,
+      "e_above_hull_mev": 71.35,
+      "stability_tier": "metastable_window",
+      "practicality_score": 0.7311
+    },
+    {
+      "formula": "Ba2Ca1Cu1.98Fe0.02Tl2O8",
+      "material_id": "mp-6885",
+      "sc_class": "Cuprate",
+      "tc_k": 106.0,
+      "op_temp_k": 74.2,
+      "carnot_wq_at_op": 3.04,
+      "pauli_hc2_t": 195.0,
+      "e_above_hull_mev": 5.91,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.4925
+    },
+    {
+      "formula": "Bi2Ca0.92Cu2Sr2.08O8",
+      "material_id": "mp-1218930",
+      "sc_class": "Cuprate",
+      "tc_k": 95.3,
+      "op_temp_k": 66.71,
+      "carnot_wq_at_op": 3.5,
+      "pauli_hc2_t": 175.4,
+      "e_above_hull_mev": 39.25,
+      "stability_tier": "metastable_window",
+      "practicality_score": 0.8448
+    },
+    {
+      "formula": "Ba2Cu3Er0.97Pr0.03O7",
+      "material_id": "mp-622110",
+      "sc_class": "Cuprate",
+      "tc_k": 93.9,
+      "op_temp_k": 65.73,
+      "carnot_wq_at_op": 3.56,
+      "pauli_hc2_t": 172.8,
+      "e_above_hull_mev": 33.43,
+      "stability_tier": "metastable_window",
+      "practicality_score": 0.8308
+    },
+    {
+      "formula": "Ba2Cu3Eu0.8Y0.2O7",
+      "material_id": "mp-622211",
+      "sc_class": "Cuprate",
+      "tc_k": 93.8,
+      "op_temp_k": 65.66,
+      "carnot_wq_at_op": 3.57,
+      "pauli_hc2_t": 172.6,
+      "e_above_hull_mev": 28.66,
+      "stability_tier": "metastable_window",
+      "practicality_score": 0.7284
+    },
+    {
+      "formula": "Ba2Cu3Gd0.97Pr0.03O7",
+      "material_id": "mp-19813",
+      "sc_class": "Cuprate",
+      "tc_k": 93.1,
+      "op_temp_k": 65.17,
+      "carnot_wq_at_op": 3.6,
+      "pauli_hc2_t": 171.3,
+      "e_above_hull_mev": 28.27,
+      "stability_tier": "metastable_window",
+      "practicality_score": 0.8308
+    },
+    {
+      "formula": "Ba1.9Cu3Gd1.1O7",
+      "material_id": "mp-19813",
+      "sc_class": "Cuprate",
+      "tc_k": 93.0,
+      "op_temp_k": 65.1,
+      "carnot_wq_at_op": 3.61,
+      "pauli_hc2_t": 171.1,
+      "e_above_hull_mev": 28.27,
+      "stability_tier": "metastable_window",
+      "practicality_score": 0.8385
+    },
+    {
+      "formula": "Bi2Ca1Cu1.988Ni0.012Sr2O8",
+      "material_id": "mp-1218930",
+      "sc_class": "Cuprate",
+      "tc_k": 92.55,
+      "op_temp_k": 64.78,
+      "carnot_wq_at_op": 3.63,
+      "pauli_hc2_t": 170.3,
+      "e_above_hull_mev": 39.25,
+      "stability_tier": "metastable_window",
+      "practicality_score": 0.8455
+    },
+    {
+      "formula": "Ba2Cu3Eu1O6.5",
+      "material_id": "mp-1228334",
+      "sc_class": "Cuprate",
+      "tc_k": 92.0,
+      "op_temp_k": 64.4,
+      "carnot_wq_at_op": 3.66,
+      "pauli_hc2_t": 169.3,
+      "e_above_hull_mev": 20.53,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.7279
+    },
+    {
+      "formula": "Ba2Cs0.15Cu3Y0.85O6.5",
+      "material_id": "mp-20897",
+      "sc_class": "Cuprate",
+      "tc_k": 90.4,
+      "op_temp_k": 63.28,
+      "carnot_wq_at_op": 3.74,
+      "pauli_hc2_t": 166.3,
+      "e_above_hull_mev": 22.37,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.8364
+    },
+    {
+      "formula": "Ba2Cu3La1O7",
+      "material_id": "mp-622210",
+      "sc_class": "Cuprate",
+      "tc_k": 89.6,
+      "op_temp_k": 62.72,
+      "carnot_wq_at_op": 3.78,
+      "pauli_hc2_t": 164.9,
+      "e_above_hull_mev": 20.6,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.8975
+    },
+    {
+      "formula": "Ba2Ca0.15Cu4Y0.85O8",
+      "material_id": "mp-6790",
+      "sc_class": "Cuprate",
+      "tc_k": 88.9,
+      "op_temp_k": 62.23,
+      "carnot_wq_at_op": 3.82,
+      "pauli_hc2_t": 163.6,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.901
+    },
+    {
+      "formula": "Cu1Sr2O3.1",
+      "material_id": "mp-5456",
+      "sc_class": "Cuprate",
+      "tc_k": 70.0,
+      "op_temp_k": 49.0,
+      "carnot_wq_at_op": 5.12,
+      "pauli_hc2_t": 128.8,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.9317
+    },
+    {
+      "formula": "B2Mg0.99Ti0.01",
+      "material_id": "mp-763",
+      "sc_class": "Other",
+      "tc_k": 38.6,
+      "op_temp_k": 27.02,
+      "carnot_wq_at_op": 10.1,
+      "pauli_hc2_t": 71.0,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.9547
+    },
+    {
+      "formula": "B1.991C0.009Mg1",
+      "material_id": "mp-763",
+      "sc_class": "Other",
+      "tc_k": 38.5,
+      "op_temp_k": 26.95,
+      "carnot_wq_at_op": 10.13,
+      "pauli_hc2_t": 70.8,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.9582
+    },
+    {
+      "formula": "H4Si1",
+      "material_id": "mp-23739",
+      "sc_class": "Other",
+      "tc_k": 17.0,
+      "op_temp_k": 11.9,
+      "carnot_wq_at_op": 24.21,
+      "pauli_hc2_t": 31.3,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.99
+    }
+  ],
+  "phase5_ambient_shortlist": [
+    {
+      "formula": "La0.5Sr0.5B3C3 (hole-doped clathrate)",
+      "family": "b_c_clathrate",
+      "status": "SHORTLISTED",
+      "e_hull_0gpa_mev": 48.0,
+      "eliashberg_t_star_k": 83.73,
+      "implicit_dt_dtheta_k": 97.63,
+      "carnot_wq_at_op": 4.12,
+      "practicality_score": 0.8992,
+      "provenance_note": "Model hypothesis: hole-tuned B-C sodalite cage at ambient pressure"
+    },
+    {
+      "formula": "KB3C3 (hole-rich clathrate)",
+      "family": "b_c_clathrate",
+      "status": "SHORTLISTED",
+      "e_hull_0gpa_mev": 68.0,
+      "eliashberg_t_star_k": 83.49,
+      "implicit_dt_dtheta_k": 96.46,
+      "carnot_wq_at_op": 4.13,
+      "practicality_score": 0.8397,
+      "provenance_note": "High-DOS hole-doped B-C clathrate hypothesis (metastable boundary)"
+    },
+    {
+      "formula": "Li0.5BC (deintercalated)",
+      "family": "borocarbide",
+      "status": "SHORTLISTED",
+      "e_hull_0gpa_mev": 55.0,
+      "eliashberg_t_star_k": 72.02,
+      "implicit_dt_dtheta_k": 107.9,
+      "carnot_wq_at_op": 4.95,
+      "practicality_score": 0.8397,
+      "provenance_note": "Rosner et al. hole-doped layered borocarbide hypothesis (synthesis disorder challenge)"
+    },
+    {
+      "formula": "SrB3C3 (clathrate, quenched)",
+      "family": "b_c_clathrate",
+      "status": "SHORTLISTED",
+      "e_hull_0gpa_mev": 42.0,
+      "eliashberg_t_star_k": 58.82,
+      "implicit_dt_dtheta_k": 84.79,
+      "carnot_wq_at_op": 6.29,
+      "practicality_score": 0.9317,
+      "provenance_note": "Synthesized ~50 GPa & quench-recoverable to ambient (Zhu et al. 2020 / Strobel group)"
+    },
+    {
+      "formula": "BaB3C3 (clathrate)",
+      "family": "b_c_clathrate",
+      "status": "SHORTLISTED",
+      "e_hull_0gpa_mev": 52.0,
+      "eliashberg_t_star_k": 45.67,
+      "implicit_dt_dtheta_k": 75.14,
+      "carnot_wq_at_op": 8.38,
+      "practicality_score": 0.9163,
+      "provenance_note": "Alkaline-earth B-C clathrate analog; metastable ambient window"
+    },
+    {
+      "formula": "CaB3C3 (clathrate)",
+      "family": "b_c_clathrate",
+      "status": "SHORTLISTED",
+      "e_hull_0gpa_mev": 60.0,
+      "eliashberg_t_star_k": 42.91,
+      "implicit_dt_dtheta_k": 75.92,
+      "carnot_wq_at_op": 8.99,
+      "practicality_score": 0.9582,
+      "provenance_note": "Calcium-filled B-C cage; ambient metastable hypothesis"
+    },
+    {
+      "formula": "MgB2",
+      "family": "boride_reference",
+      "status": "SHORTLISTED",
+      "e_hull_0gpa_mev": 0.0,
+      "eliashberg_t_star_k": 34.91,
+      "implicit_dt_dtheta_k": 69.19,
+      "carnot_wq_at_op": 11.27,
+      "practicality_score": 0.9553,
+      "provenance_note": "Established ambient reference (exp Tc = 39 K; Nagamatsu 2001)"
+    },
+    {
+      "formula": "AlB2 (control)",
+      "family": "control",
+      "status": "EXCLUDED_STAGE3_PAIRING",
+      "e_hull_0gpa_mev": 0.0,
+      "eliashberg_t_star_k": 0.0,
+      "implicit_dt_dtheta_k": 0.0,
+      "carnot_wq_at_op": 0.0,
+      "practicality_score": 0.9553,
+      "provenance_note": "Negative control: isostructural to MgB2 without sigma-band holes"
+    },
+    {
+      "formula": "LaH10 @ 0 GPa (control)",
+      "family": "polyhydride_control",
+      "status": "EXCLUDED_STAGE1_HULL",
+      "e_hull_0gpa_mev": 190.0,
+      "eliashberg_t_star_k": 0.0,
+      "implicit_dt_dtheta_k": 0.0,
+      "carnot_wq_at_op": 0.0,
+      "practicality_score": 0.8992,
+      "provenance_note": "Negative control: excluded at Stage 1 (hull) & Stage 2 (imaginary phonons at 0 GPa)"
     }
   ],
   "phase3_joint_interventions": [

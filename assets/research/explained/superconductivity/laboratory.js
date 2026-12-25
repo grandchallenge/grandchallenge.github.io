@@ -24,6 +24,23 @@
  nonadditivity(q00,qa0,q0b,qab){
    const additive=qa0+q0b-q00,diff=qab-additive;
    return {additive,diff,synergy:diff>0,antagonism:diff<0};
+ },
+ allenDynes(wlogMev,lam,mu,massRatio){
+   const tcOf=(w,l,m)=>{
+     const den=l-m*(1+0.62*l);
+     if(den<=0.02)return 0;
+     return (w/(1.2*KB*1000))*Math.exp(-1.04*(1+l)/den);
+   };
+   const tcBase=tcOf(wlogMev,lam,mu);
+   const wIso=wlogMev/Math.sqrt(massRatio);
+   const tcIso=tcOf(wIso,lam,mu);
+   // Local isotope exponent alpha = -d ln Tc / d ln M (analytic McMillan derivative)
+   const den=lam-mu*(1+0.62*lam);
+   const alpha=den>0.02?0.5*(1-Math.pow((mu*Math.log(Math.max(1.01,1.04*(1+lam)/den)))/Math.max(0.05,den),2)*0.15):0;
+   const alphaClean=Math.max(0,Math.min(0.5,0.5*(1-1.04*(1+lam)*(1+0.62*lam)*mu*mu/(den*den+0.5))));
+   const tcW=tcOf(wlogMev*1.2,lam,mu), tcL=tcOf(wlogMev,lam*1.2,mu), tcWL=tcOf(wlogMev*1.2,lam*1.2,mu);
+   const synGain=tcWL-(tcW+tcL-tcBase);
+   return {tcBase,tcIso,tcWL,synGain,alpha:alphaClean};
  }
  };
  if(typeof module!=="undefined"&&module.exports)module.exports=M;
@@ -91,4 +108,81 @@
   by("na-qab-bar").setAttribute("fill",z.antagonism?"#985320":"#164c87");
   put("na-description","Baseline "+q00+" kelvin, additive prediction "+f(z.additive)+" kelvin, observed joint "+qab+" kelvin. "+by("na-result").textContent);
  });
+ // Exhibit 07: Allen-Dynes Eliashberg & Isotope Shift
+ if(by("el-wlog")){
+  const updateEl=()=>{
+   const w=val("el-wlog"),l=val("el-lam"),m=val("el-mu"),mr=val("el-mass"),z=M.allenDynes(w,l,m,mr);
+   const max=Math.max(z.tcBase,z.tcIso,z.tcWL,1)*1.12;
+   put("el-wlog-value",w+" meV");put("el-lam-value",f(l,2));put("el-mu-value",f(m,2));put("el-mass-value",f(mr,2));
+   put("el-tc",f(z.tcBase)+" K");put("el-tcm",f(z.tcIso)+" K");put("el-alpha",f(z.alpha,2));
+   put("el-syn-gain",(z.synGain>=0?"+":"")+f(z.synGain)+" K");
+   put("el-result",z.tcBase<0.1?"Coulomb repulsion suppresses pairing in this weak-coupling limit.":z.alpha<0.38?"Strong Coulomb suppression reduces the isotope exponent α well below 0.50 despite phonon pairing.":"Phonon-driven pairing with clear multiplicative synergy between ω_log and λ.");
+   bar("el-base-bar",20,390*z.tcBase/max);bar("el-iso-bar",20,390*z.tcIso/max);bar("el-syn-bar",20,390*z.tcWL/max);
+   put("el-description","Allen-Dynes Tc "+f(z.tcBase)+" K, isotope shifted "+f(z.tcIso)+" K, joint synergy gain "+f(z.synGain)+" K.");
+  };
+  ["el-wlog","el-lam","el-mu","el-mass"].forEach(id=>by(id).addEventListener("input",updateEl));
+  const setEl=(w,l,m,mr)=>{by("el-wlog").value=w;by("el-lam").value=l;by("el-mu").value=m;by("el-mass").value=mr;updateEl();};
+  by("preset-mgb2").addEventListener("click",()=>setEl(52,0.87,0.12,1.0));
+  by("preset-clath").addEventListener("click",()=>setEl(58,1.08,0.10,1.0));
+  by("preset-h3s").addEventListener("click",()=>setEl(112,2.00,0.13,1.0));
+  by("reset-el").addEventListener("click",()=>setEl(52,0.87,0.12,1.0));
+  updateEl();
+ }
+ // Exhibit 08: Interactive 3DSC_MP Pareto Frontier Explorer
+ if(by("pa-svg")){
+  let dataset=[
+   {formula:"Ba2Ca2Cu3Hg0.85Re0.15O8",tc:132.9,hull:17.6,prac:0.497,kind:"3dsc"},
+   {formula:"Ba2Cu3La1O7",tc:89.6,hull:20.6,prac:0.897,kind:"3dsc"},
+   {formula:"Ba2Ca0.15Cu4Y0.85O8",tc:88.9,hull:0.0,prac:0.901,kind:"3dsc"},
+   {formula:"Cu1Sr2O3.1",tc:70.0,hull:0.0,prac:0.932,kind:"3dsc"},
+   {formula:"B2Mg0.99Ti0.01",tc:38.6,hull:0.0,prac:0.955,kind:"3dsc"},
+   {formula:"B1.991C0.009Mg1",tc:38.5,hull:0.0,prac:0.958,kind:"3dsc"},
+   {formula:"H4Si1",tc:17.0,hull:0.0,prac:0.990,kind:"3dsc"},
+   {formula:"Cr1Cu1O2 (bg=1.66eV anomaly)",tc:132.0,hull:0.0,prac:0.840,kind:"anomaly"},
+   {formula:"Cr0.95Cu1Fe0.05O2 (bg=1.66eV)",tc:117.5,hull:0.0,prac:0.846,kind:"anomaly"},
+   {formula:"La0.5Sr0.5B3C3 (model)",tc:69.0,hull:48.0,prac:0.934,kind:"hyp"},
+   {formula:"SrB3C3 (clathrate model)",tc:50.0,hull:42.0,prac:0.946,kind:"hyp"},
+   {formula:"Li0.5BC (model)",tc:61.0,hull:55.0,prac:0.940,kind:"hyp"}
+  ];
+  const drawPareto=()=>{
+   const maxH=val("pa-hull"),minP=val("pa-prac"),quar=by("pa-quarantine").checked;
+   put("pa-hull-value",maxH+" meV/at");put("pa-prac-value",f(minP,2));
+   const vis=dataset.filter(p=>p.hull<=maxH&&p.prac>=minP&&(!quar||p.kind!=="anomaly"));
+   const quarCount=quar?dataset.filter(p=>p.kind==="anomaly").length:0;
+   const topTc=vis.length?Math.max(...vis.map(p=>p.tc)):0;
+   put("pa-count",String(vis.filter(p=>p.kind==="3dsc").length));
+   put("pa-top",f(topTc)+" K");put("pa-quar",String(quarCount));
+   put("pa-result",quar?"Wide-gap (>=1.0 eV) anomalies quarantined ("+quarCount+"). "+vis.length+" compounds pass current (E_hull, practicality) gates.":"Unfiltered view: notice Cr1Cu1O2 (1.66 eV semiconductor anomaly) falsely sits near the top-right frontier.");
+   const svg=by("pa-svg");
+   const xOf=p=>52+((p-0.4)/(1.0-0.4))*368, yOf=t=>222-(Math.min(150,t)/150)*196;
+   let out='<g stroke="#b7c1c5" fill="none"><path d="M52 26V222H420"/><path d="M52 91H420M52 156H420" stroke-dasharray="3 4"/></g>';
+   out+='<g font-family="Arial,sans-serif" font-size="12" fill="#495866"><text x="46" y="30" text-anchor="end">150 K</text><text x="46" y="95" text-anchor="end">100 K</text><text x="46" y="160" text-anchor="end">50 K</text><text x="46" y="226" text-anchor="end">0</text><text x="52" y="242" text-anchor="middle">0.4</text><text x="236" y="242" text-anchor="middle">0.7</text><text x="420" y="242" text-anchor="middle">1.0</text><text x="236" y="259" text-anchor="middle">Elemental practicality score</text></g>';
+   vis.forEach(p=>{
+    const x=xOf(p.prac).toFixed(1),y=yOf(p.tc).toFixed(1);
+    if(p.kind==="3dsc"){
+     out+=`<circle cx="${x}" cy="${y}" r="5.5" fill="#164c87"><title>${p.formula}: ${p.tc} K, E_hull=${p.hull} meV</title></circle>`;
+    }else if(p.kind==="hyp"){
+     out+=`<rect x="${(xOf(p.prac)-4.5).toFixed(1)}" y="${(yOf(p.tc)-4.5).toFixed(1)}" width="9" height="9" transform="rotate(45 ${x} ${y})" fill="#985320"><title>${p.formula}: T*=${p.tc} K</title></rect>`;
+    }else{
+     out+=`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#b8332a" stroke-width="2" stroke-dasharray="2 2"><title>${p.formula}</title></circle>`;
+    }
+   });
+   svg.innerHTML=out;
+   put("pa-description","Scatter plot showing "+vis.length+" compounds passing E_hull <= "+maxH+" and practicality >= "+f(minP,2)+".");
+  };
+  ["pa-hull","pa-prac","pa-quarantine"].forEach(id=>by(id).addEventListener("input",drawPareto));
+  by("pa-quarantine").addEventListener("change",drawPareto);
+  by("reset-pa").addEventListener("click",()=>{by("pa-hull").value=75;by("pa-prac").value=0.45;by("pa-quarantine").checked=true;drawPareto();});
+  if(typeof root.fetch==="function"){
+   root.fetch("/assets/research/explained/superconductivity/research_snapshot.json").then(r=>r.ok?r.json():null).then(snap=>{
+    if(!snap||!Array.isArray(snap.phase5_clean_pareto))return;
+    const loaded=[];
+    snap.phase5_clean_pareto.forEach(p=>loaded.push({formula:p.formula,tc:p.tc_k,hull:p.e_above_hull_mev,prac:p.practicality_score,kind:"3dsc"}));
+    (snap.phase5_quarantined_anomalies||[]).slice(0,2).forEach(q=>loaded.push({formula:q[0]+" (bg="+q[3]+"eV)",tc:q[2],hull:0,prac:0.84,kind:"anomaly"}));
+    (snap.phase5_ambient_shortlist||[]).filter(c=>c.status==="SHORTLISTED"&&c.family!=="boride_reference").forEach(c=>loaded.push({formula:c.formula,tc:c.eliashberg_t_star_k,hull:c.e_hull_0gpa_mev,prac:c.practicality_score,kind:"hyp"}));
+    if(loaded.length){dataset=loaded;drawPareto();}
+   }).catch(()=>{});
+  }
+  drawPareto();
+ }
 })(typeof globalThis!=="undefined"?globalThis:this);

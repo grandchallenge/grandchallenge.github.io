@@ -700,9 +700,10 @@
         });
         body2.innerHTML = rows.join("");
         const pBody = by("snap-pareto-body");
-        if (pBody && Array.isArray(snap.phase3_pareto_frontier)) {
-          pBody.innerHTML = snap.phase3_pareto_frontier
-            .slice(0, 9)
+        const pList = Array.isArray(snap.phase5_clean_pareto) ? snap.phase5_clean_pareto : snap.phase3_pareto_frontier;
+        if (pBody && Array.isArray(pList)) {
+          pBody.innerHTML = pList
+            .slice(0, 10)
             .map(
               (p) =>
                 `<tr><td>${p.formula} (<code>${p.material_id}</code>)</td><td>${p.sc_class}</td><td>${p.tc_k.toFixed(1)}</td><td>${p.carnot_wq_at_op.toFixed(2)}</td><td>${p.e_above_hull_mev.toFixed(1)}</td><td>${p.practicality_score.toFixed(3)}</td></tr>`
