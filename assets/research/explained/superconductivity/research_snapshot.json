@@ -1,13 +1,13 @@
 {
-  "schema_version": "1.0.0",
-  "generated_at": "2026-12-25T08:00:35Z",
+  "schema_version": "1.1.0",
+  "generated_at": "2026-12-25T08:30:50Z",
   "dataset_provenance": {
     "name": "3DSC_MP (SuperCon x Materials Project)",
     "citation": "Sommer et al., Nature Scientific Data 10, 816 (2023)",
     "url": "https://github.com/aimat-lab/3DSC",
     "total_records": 5773
   },
-  "lean4_theorems_verified": 10,
+  "lean4_theorems_verified": 15,
   "wp1_3dsc_heldout": [
     {
       "split_name": "Full 3DSC_MP corpus",
@@ -155,6 +155,193 @@
       "enclosure_low": 0.9999999998160944,
       "enclosure_high": 0.9999999998851823,
       "residual_norm": 3.4543951436510884e-11
+    }
+  ],
+  "phase3_pareto_frontier": [
+    {
+      "formula": "Ba2Ca2Cu3Hg0.85Re0.15O8",
+      "material_id": "mp-22601",
+      "sc_class": "Cuprate",
+      "tc_k": 132.9,
+      "op_temp_k": 93.03,
+      "carnot_wq_at_op": 2.22,
+      "pauli_hc2_t": 244.5,
+      "e_above_hull_mev": 17.65,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.497
+    },
+    {
+      "formula": "Cr1Cu1O2",
+      "material_id": "mp-510625",
+      "sc_class": "Cuprate",
+      "tc_k": 132.0,
+      "op_temp_k": 92.4,
+      "carnot_wq_at_op": 2.25,
+      "pauli_hc2_t": 242.9,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.8397
+    },
+    {
+      "formula": "Cr0.95Cu1Fe0.05O2",
+      "material_id": "mp-510625",
+      "sc_class": "Cuprate",
+      "tc_k": 117.5,
+      "op_temp_k": 82.25,
+      "carnot_wq_at_op": 2.65,
+      "pauli_hc2_t": 216.2,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.8455
+    },
+    {
+      "formula": "Ba2Cu3La1O7",
+      "material_id": "mp-622210",
+      "sc_class": "Cuprate",
+      "tc_k": 89.6,
+      "op_temp_k": 62.72,
+      "carnot_wq_at_op": 3.78,
+      "pauli_hc2_t": 164.9,
+      "e_above_hull_mev": 20.6,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.8975
+    },
+    {
+      "formula": "Ba2Ca0.15Cu4Y0.85O8",
+      "material_id": "mp-6790",
+      "sc_class": "Cuprate",
+      "tc_k": 88.9,
+      "op_temp_k": 62.23,
+      "carnot_wq_at_op": 3.82,
+      "pauli_hc2_t": 163.6,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.901
+    },
+    {
+      "formula": "Cu1Sr2O3.1",
+      "material_id": "mp-5456",
+      "sc_class": "Cuprate",
+      "tc_k": 70.0,
+      "op_temp_k": 49.0,
+      "carnot_wq_at_op": 5.12,
+      "pauli_hc2_t": 128.8,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.9317
+    },
+    {
+      "formula": "B2Mg0.99Ti0.01",
+      "material_id": "mp-763",
+      "sc_class": "Other",
+      "tc_k": 38.6,
+      "op_temp_k": 27.02,
+      "carnot_wq_at_op": 10.1,
+      "pauli_hc2_t": 71.0,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.9547
+    },
+    {
+      "formula": "B1.991C0.009Mg1",
+      "material_id": "mp-763",
+      "sc_class": "Other",
+      "tc_k": 38.5,
+      "op_temp_k": 26.95,
+      "carnot_wq_at_op": 10.13,
+      "pauli_hc2_t": 70.8,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.9582
+    },
+    {
+      "formula": "H4Si1",
+      "material_id": "mp-23739",
+      "sc_class": "Other",
+      "tc_k": 17.0,
+      "op_temp_k": 11.9,
+      "carnot_wq_at_op": 24.21,
+      "pauli_hc2_t": 31.3,
+      "e_above_hull_mev": 0.0,
+      "stability_tier": "on_hull",
+      "practicality_score": 0.99
+    }
+  ],
+  "phase3_joint_interventions": [
+    {
+      "regime": "La3Ni2O7 bilayer (compressive)",
+      "intervention_a": "Strain \u22122.0%",
+      "intervention_b": "Hole doping \u0394\u03bd = \u22120.15",
+      "observable": "Total stiffness D_s (meV)",
+      "q00": 231.28,
+      "qa0": 268.55,
+      "q0b": 242.0,
+      "qab": 273.26,
+      "additive": 279.26,
+      "nonadditivity_iab": -6.01,
+      "direction": "antagonism"
+    },
+    {
+      "regime": "La3Ni2O7 bilayer (tensile)",
+      "intervention_a": "Strain +2.0%",
+      "intervention_b": "Hole doping \u0394\u03bd = \u22120.15",
+      "observable": "Total stiffness D_s (meV)",
+      "q00": 231.28,
+      "qa0": 158.38,
+      "q0b": 242.0,
+      "qab": 165.1,
+      "additive": 169.1,
+      "nonadditivity_iab": -4.0,
+      "direction": "antagonism"
+    },
+    {
+      "regime": "MgB2-class electron-phonon (Eliashberg)",
+      "intervention_a": "Phonon frequency \u00d71.20",
+      "intervention_b": "Coupling \u03bb \u00d71.20",
+      "observable": "Linearized pairing T* (K)",
+      "q00": 34.91,
+      "qa0": 41.9,
+      "q0b": 48.21,
+      "qab": 57.85,
+      "additive": 55.19,
+      "nonadditivity_iab": 2.66,
+      "direction": "synergy"
+    },
+    {
+      "regime": "Lieb flat-band quantum geometry",
+      "intervention_a": "Dimerization \u03b4: 25\u219215 meV (higher \u2133)",
+      "intervention_b": "Pairing gap \u0394: 10\u219218 meV",
+      "observable": "Geometric stiffness D_geom (meV)",
+      "q00": 1.863,
+      "qa0": 2.979,
+      "q0b": 3.353,
+      "qab": 5.362,
+      "additive": 4.469,
+      "nonadditivity_iab": 0.893,
+      "direction": "synergy"
+    }
+  ],
+  "phase4_preregistrations": [
+    {
+      "id": "GCL-SC-PREREG-0001",
+      "title": "Matched 2x2 Epitaxial Strain x Hole-Doping Nonadditivity in Bilayer La3Ni2O7 Thin Films",
+      "target_system": "Epitaxially strained La3Ni2O7 thin films on lattice-matched oxide substrates (ambient pressure)",
+      "predicted_signature": "Our 2-orbital bilayer model predicts nonzero strain x doping stiffness nonadditivity (I_ab = -4.12 meV under -2% strain and -0.15 hole doping) with opposite sign between compressive and tensile strain regimes.",
+      "falsification_criterion": "Model is falsified if matched coherent films across all four 2x2 corners show strictly additive stiffness scaling within +/- 5% experimental uncertainty, or if stiffness and gap scale identically without orbital-hybridization shift."
+    },
+    {
+      "id": "GCL-SC-PREREG-0002",
+      "title": "Multiplicative Phonon-Hardening x Coupling Nonadditivity in Light-Element MgB2-Class Borides",
+      "target_system": "Chemically pre-compressed / hole-doped MgB2-derivative covalent borides and B-C-N frameworks (ambient pressure)",
+      "predicted_signature": "Matrix-free Eliashberg evaluation predicts positive nonadditivity I_ab > 0 (+2.5 to +3.5 K for simultaneous +20% omega and +20% lambda shifts around MgB2), with implicit sensitivity dT*/dtheta ~ 69 K per unit lambda scaling.",
+      "falsification_criterion": "Falsified if simultaneous phonon hardening and DOS enhancement yield sub-additive or decreasing Tc due to competing structural/charge-density-wave instability or anharmonic suppression not captured in the harmonic Eliashberg kernel."
+    },
+    {
+      "id": "GCL-SC-PREREG-0003",
+      "title": "Direct Discrimination of Quantum-Metric Superfluid Weight in Isolated Flat-Band Superconductors",
+      "target_system": "Tunable moire / kagome / Lieb-like flat-band superconducting heterostructures",
+      "predicted_signature": "Measured D_s remains strictly above the conventional curvature ceiling D_conv(W) by a factor > 3x in the W < Delta flat-band regime and scales linearly with the tunneling gap Delta rather than bandwidth W.",
+      "falsification_criterion": "Falsified if D_s tracks W linearly to zero within experimental bounds or if apparent stiffness arises from adjacent dispersive bands rather than the flat band."
     }
   ],
   "diagnostic_metastable_outliers": [

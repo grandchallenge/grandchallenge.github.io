@@ -699,6 +699,34 @@
           );
         });
         body2.innerHTML = rows.join("");
+        const pBody = by("snap-pareto-body");
+        if (pBody && Array.isArray(snap.phase3_pareto_frontier)) {
+          pBody.innerHTML = snap.phase3_pareto_frontier
+            .slice(0, 9)
+            .map(
+              (p) =>
+                `<tr><td>${p.formula} (<code>${p.material_id}</code>)</td><td>${p.sc_class}</td><td>${p.tc_k.toFixed(1)}</td><td>${p.carnot_wq_at_op.toFixed(2)}</td><td>${p.e_above_hull_mev.toFixed(1)}</td><td>${p.practicality_score.toFixed(3)}</td></tr>`
+            )
+            .join("");
+        }
+        const iBody = by("snap-interv-body");
+        if (iBody && Array.isArray(snap.phase3_joint_interventions)) {
+          iBody.innerHTML = snap.phase3_joint_interventions
+            .map(
+              (x) =>
+                `<tr><td>${x.regime} (${x.intervention_a} × ${x.intervention_b})</td><td>${x.observable}</td><td>${x.q00} → ${x.qab} (add ${x.additive})</td><td>${x.nonadditivity_iab >= 0 ? "+" : ""}${x.nonadditivity_iab} (${x.direction})</td></tr>`
+            )
+            .join("");
+        }
+        const prBody = by("snap-prereg-body");
+        if (prBody && Array.isArray(snap.phase4_preregistrations)) {
+          prBody.innerHTML = snap.phase4_preregistrations
+            .map(
+              (d) =>
+                `<tr><td><code>${d.id}</code></td><td>${d.target_system}</td><td>${d.falsification_criterion}</td></tr>`
+            )
+            .join("");
+        }
       })
       .catch(() => {});
   }
